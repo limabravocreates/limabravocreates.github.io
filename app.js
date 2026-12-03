@@ -130,16 +130,17 @@ $('#res').innerHTML=`<div class="score"><span class="big">${gbp(tot)}</span><spa
 
 /* ---- Overview + routing ---- */
 function ovView(){const L=(n,h,name,d,tag)=>`<a class="tool" href="${h}"><div class="ic">${n}</div><b>${name}</b><span class="d">${d}</span><span class="tg">${tag}</span></a>`;
-$('#app').innerHTML=`<p>I\'ve developed 7 AI tools and agents to support various aspects of my work and inform client discussions for different purposes. I have shared these tools with colleagues who report significant time and cost savings.</p><h2>Winning and scoping work</h2><p>Built on public UK higher education data.</p><div class="grid">`+
+$('#app').innerHTML=`<p>I\'ve developed 7 AI tools and agents to support various aspects of my work and inform client discussions for different purposes. I have shared these tools with colleagues who report significant time and cost savings.</p><div class="seg" role="tablist"><button type="button" role="tab" id="tg1" aria-selected="true" aria-controls="pn1">Strategy and BD tools</button><button type="button" role="tab" id="tg2" aria-selected="false" aria-controls="pn2">Customer insight tools</button></div><div id="pn1" role="tabpanel"><p>Built on public UK higher education data.</p><div class="grid">`+
 L(1,'#/bd','BD benchmarker','Choose a university. See its market share over time, how it ranks against the sector, the latest news, and what to raise with them.','Public data')+
 L(2,'#/interviews','Interview theme coder','Paste in interview notes. Get themes and the quotes that back them up.','Paste your own notes')+
 L(3,'#/proposal','Proposal budget builder','Scope the days by grade, add expenses as a percentage of fees, and see the fee and the team mix.','Editable inputs')+
 L(4,'universityinsight/','University Insight','The fuller version, on its own site. Labelled charts, and the rank of every provider on each measure.','Public data, news refreshed')+
-`</div><h2>Understanding customers and competitors</h2><p>Built around a technology client. The data is labelled, and you can paste in your own.</p><div class="grid">`+
+`</div></div><div id="pn2" role="tabpanel" hidden><p>Built around a technology client. The data is labelled, and you can paste in your own.</p><div class="grid">`+
 L(5,'competitors.html','Competitor pain-point synthesiser','Sorts what customers say about competitors into themes and shows where a new offer could win.','Illustrative data')+
 L(6,'segments.html','Segmentation and journey tool','Groups B2B tech buyers into named segments, then shows each one\u2019s journey and pain points.','Illustrative data')+
 L(7,'reviews.html','Software review analyser','Type in any company or app for a rapid search of Hacker News and Lemmy, or open the saved examples, which include Reddit threads. Praise and complaints are grouped by theme, with links to the sources.','Live and sampled data')+
-`</div><h2>How they work</h2>${callout('Simple rules, not a hidden model','The tools use simple rules, so I can explain every number. Each data set says whether it is live, sampled or made up for the demo. Nothing you type is saved. The one exception is the live search, which sends the name you type to Hacker News and Lemmy.')}`;}
+`</div></div><h2>How they work</h2>${callout('Simple rules, not a hidden model','The tools use simple rules, so I can explain every number. Each data set says whether it is live, sampled or made up for the demo. Nothing you type is saved. The one exception is the live search, which sends the name you type to Hacker News and Lemmy.')}`;
+$('#tg1').onclick=()=>tg(1);$('#tg2').onclick=()=>tg(2);function tg(n){for(const k of[1,2]){$('#pn'+k).hidden=k!==n;$('#tg'+k).setAttribute('aria-selected',k===n)}}}
 const R={'/':ovView,'/bd':bdRender,'/interviews':intView,'/proposal':prView};
 function route(){const r=(location.hash.replace('#','')||'/');(R[r]||ovView)();
 $('#nav').innerHTML=[['/','Overview'],['/bd','BD benchmarker'],['/interviews','Interviews'],['/proposal','Proposals']].map(x=>`<a href="#${x[0]}" class="${x[0]===r?'on':''}">${x[1]}</a>`).join('');}
