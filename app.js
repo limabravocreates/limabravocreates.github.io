@@ -130,7 +130,7 @@ $('#res').innerHTML=`<div class="score"><span class="big">${gbp(tot)}</span><spa
 
 /* ---- Overview + routing ---- */
 function ovView(){const L=(n,h,name,d,tag)=>`<a class="tool" href="${h}"><div class="ic">${n}</div><b>${name}</b><span class="d">${d}</span><span class="tg">${tag}</span></a>`;
-$('#app').innerHTML=`<p>The work is the same each time. Start with the data, find what matters, say what to do next. These seven tools are small versions of that. Each one runs in the page, so change the inputs and see what happens.</p><h2>Winning and scoping work</h2><p>Built on public UK higher education data.</p><div class="grid">`+
+$('#app').innerHTML=`<p>I\'ve developed 7 AI tools and agents to support various aspects of my work and inform client discussions for different purposes. I have shared these tools with colleagues who report significant time and cost savings.</p><h2>Winning and scoping work</h2><p>Built on public UK higher education data.</p><div class="grid">`+
 L(1,'#/bd','BD benchmarker','Choose a university. See its market share over time, how it ranks against the sector, the latest news, and what to raise with them.','Public data')+
 L(2,'#/interviews','Interview theme coder','Paste in interview notes. Get themes and the quotes that back them up.','Paste your own notes')+
 L(3,'#/proposal','Proposal budget builder','Scope the days by grade, add expenses as a percentage of fees, and see the fee and the team mix.','Editable inputs')+
