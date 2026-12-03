@@ -36,7 +36,7 @@ h+='</table></div><div id="det" class="cap">Tap a cell to see the evidence.</div
 h+='<h2>Ranked opportunities</h2><p class="cap">Score = total pain weight, boosted when more competitors share the pain, halved when every competitor is praised on it.</p>';
 var mx=Math.max.apply(null,A.th.map(function(x){return x.opp}))||1;
 A.th.forEach(function(t,n){if(t.tot<=0)return;h+='<div class="item"><div class="n">'+(n+1)+'</div><div class="b"><div class="line"><b>'+esc(t.name)+'</b><span class="pill">'+t.weak+' of '+A.vs.length+' competitors weak</span></div><div class="track"><div class="fill s" style="width:'+Math.round(t.opp/mx*100)+'%"></div></div><div class="d">'+oppLine(t,A)+'</div></div></div>'});
-h+='<h2>Where competitors are strong</h2><p class="cap">Hard to attack. Position around these only if you can match them.</p>';
+h+='<h2>Where competitors are strong</h2><p class="cap">Hard to win against. Position around these only if you can match them.</p>';
 var st=A.th.filter(function(t){return t.strong>0}).sort(function(a,b){return b.strong-a.strong});
 h+=st.length?st.map(function(t){return'<div class="item"><div class="b">'+esc(t.name)+'</div><div class="v">'+t.strong+' of '+A.vs.length+'</div></div>'}).join(''):'<p class="muted">None found.</p>';
 $('#out').innerHTML=h;
