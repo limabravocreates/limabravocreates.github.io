@@ -130,16 +130,16 @@ $('#res').innerHTML=`<div class="score"><span class="big">${gbp(tot)}</span><spa
 
 /* ---- Overview + routing ---- */
 function ovView(){const L=(n,h,name,d,tag)=>`<a class="tool" href="${h}"><div class="ic">${n}</div><b>${name}</b><span class="d">${d}</span><span class="tg">${tag}</span></a>`;
-$('#app').innerHTML=`<h2>Business development and proposals</h2><p>Four tools for winning and scoping work, using public UK higher education data.</p><div class="grid">`+
-L(1,'#/bd','BD benchmarker','Pick a UK university and see its HESA market share over time, benchmark it against the sector, and see recent news with suggested BD topics.','Public data')+
-L(2,'#/interviews','Interview theme coder','Paste notes, get themes, counts and example quotes for a first synthesis.','Paste your own notes')+
-L(3,'#/proposal','Proposal budget builder','Scope days by grade, add an expenses uplift (% of fees), and see the fee, total, team mix and fit against a typical project size.','Editable inputs')+
-L(4,'universityinsight/','University Insight','The fuller benchmarker as its own site: labelled share charts, rank against all providers on each measure, sector gaps and recent headlines.','Public data, news refreshed')+
-`</div><h2>Customer insight</h2><p>Three tools for customer research, segmentation and competitor work, built for a technology client setting.</p><div class="grid">`+
-L(5,'competitors.html','Competitor pain-point synthesiser','Paste customer or interview comments about competitors and get a pain-point matrix and ranked opportunities.','Illustrative data')+
-L(6,'segments.html','Segmentation and journey tool','Cluster B2B technology buyer survey data into named segments, each with a profile, pain points, journey and implications.','Illustrative data')+
-L(7,'reviews.html','Software review analyser','Type any company or app for a live search of Hacker News and Lemmy, or open saved examples that include Reddit threads.','Live and sampled data')+
-`</div><h2>How they work</h2>${callout('Rule-based, not live AI','These tools use fixed logic and keyword matching in the page. They do not call a language model or store anything you enter. The one outbound call is the review analyser\u2019s live search, which sends the name you type to Hacker News and Lemmy to fetch public comments. That keeps the tools fast and safe to demo, and the logic is easy to explain.')}`;}
+$('#app').innerHTML=`<p>The work is the same each time. Start with the data, find what matters, say what to do next. These seven tools are small versions of that. Each one runs in the page, so change the inputs and see what happens.</p><h2>Winning and scoping work</h2><p>Built on public UK higher education data.</p><div class="grid">`+
+L(1,'#/bd','BD benchmarker','Choose a university. See its market share over time, how it ranks against the sector, the latest news, and what to raise with them.','Public data')+
+L(2,'#/interviews','Interview theme coder','Paste in interview notes. Get themes and the quotes that back them up.','Paste your own notes')+
+L(3,'#/proposal','Proposal budget builder','Scope the days by grade, add expenses as a percentage of fees, and see the fee and the team mix.','Editable inputs')+
+L(4,'universityinsight/','University Insight','The fuller version, on its own site. Labelled charts, and the rank of every provider on each measure.','Public data, news refreshed')+
+`</div><h2>Understanding customers and competitors</h2><p>Built around a technology client. The data is labelled, and you can paste in your own.</p><div class="grid">`+
+L(5,'competitors.html','Competitor pain-point synthesiser','Sorts what customers say about competitors into themes and shows where a new offer could win.','Illustrative data')+
+L(6,'segments.html','Segmentation and journey tool','Groups B2B tech buyers into named segments, then shows each one\u2019s journey and pain points.','Illustrative data')+
+L(7,'reviews.html','Software review analyser','Type in any company or app for a rapid search of Hacker News and Lemmy, or open the saved examples, which include Reddit threads. Praise and complaints are grouped by theme, with links to the sources.','Live and sampled data')+
+`</div><h2>How they work</h2>${callout('Simple rules, not a hidden model','The tools use simple rules, so I can explain every number. Each data set says whether it is live, sampled or made up for the demo. Nothing you type is saved. The one exception is the live search, which sends the name you type to Hacker News and Lemmy.')}`;}
 const R={'/':ovView,'/bd':bdRender,'/interviews':intView,'/proposal':prView};
 function route(){const r=(location.hash.replace('#','')||'/');(R[r]||ovView)();
 $('#nav').innerHTML=[['/','Overview'],['/bd','BD benchmarker'],['/interviews','Interviews'],['/proposal','Proposals']].map(x=>`<a href="#${x[0]}" class="${x[0]===r?'on':''}">${x[1]}</a>`).join('');}
