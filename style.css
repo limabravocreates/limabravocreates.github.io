@@ -40,3 +40,5 @@ button,.btn{border-radius:8px}
 .tool b{display:block;font:20px Georgia,serif;margin-bottom:4px;color:var(--navy)}
 .tool span.d{display:block;color:var(--ink2);font-size:14px}
 .tool span.tg{display:inline-block;margin-top:12px;font-size:12px;padding:2px 9px;border-radius:10px;background:var(--panel);color:var(--ink2)}
+
+.seg{display:flex;gap:10px;margin:22px 0 18px;flex-wrap:wrap}.seg button{flex:1 1 200px;padding:12px 16px;border:1.5px solid #2f7f79;background:#fff;color:#1b2c42;font:600 15px/1.2 inherit;font-family:inherit;border-radius:10px;cursor:pointer}.seg button[aria-selected=true]{background:#2f7f79;color:#fff}.seg button:focus-visible{outline:3px solid #1b2c42;outline-offset:2px}[hidden]{display:none!important}
