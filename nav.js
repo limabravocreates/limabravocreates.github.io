@@ -1,3 +1,3 @@
 (function(){var P=[['/','Overview','index.html#/'],['/bd','BD benchmarker','index.html#/bd'],['/interviews','Interview coder','index.html#/interviews'],['/proposal','Proposal budget builder','index.html#/proposal'],['u','University Insight','universityinsight/'],['c','Competitor pain points','competitors.html'],['s','Segments and journeys','segments.html'],['r','Review analyser','reviews.html']];
 var here=location.pathname.split('/').pop()||'index.html';var map={'competitors.html':'c','segments.html':'s','reviews.html':'r'};var k=map[here];
-document.getElementById('nav').innerHTML=P.map(function(x){return '<a href="'+x[2]+'"'+(x[0]===k?' class="on"':'')+'>'+x[1]+'</a>'}).join('');})();
+document.getElementById('nav').innerHTML=P.map(function(x){return '<a href="'+x[2]+'"'+(x[0]===k?' class="on"':'')+'>'+x[1]+'</a>'}).join('');var a=document.querySelector('#nav a.on'),n=document.getElementById('nav');if(a)n.scrollLeft=Math.max(0,a.offsetLeft-24);})();
