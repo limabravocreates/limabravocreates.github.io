@@ -68,7 +68,9 @@ h+=`<h2>Provider: ${esc(p.n)}</h2><label>Search providers<input type="text" id="
 <p class="cap">${bd.q.trim().length>1?m.length+' match'+(m.length===1?'':'es')+' shown':'Showing the six largest by 2024/25 enrolments. Type to search all 300 or so providers.'}</p>`;
 return h+(bd.mode==='share'?shareView():screenView());}
 function shareView(){const id=bd.sel,p=D.prov[id],sec=D.sector,k=bd.kind,data=series(id,k),have=data.filter(d=>d.v!=null);
-let h=`<h2>Market share</h2>`+btns([['enrol','All students'],['nonuk','Non-UK students'],['income','Income']],k,'kind');
+const ms=metrics(id);
+const nw=NEWS[id]||[],flag=ms.filter(x=>status(x,x.val)==='Pressure signal'),tags=[...new Set(nw.map(n=>n.tag))];
+let h=(`<h2>Key talking points</h2>`+((tags.length||flag.length)?`<ol class="l">${tags.map(t=>`<li><b>${TOP[t][0]}</b> (from the news below): ${TOP[t][1]}</li>`).join('')}${flag.map(x=>`<li><b>${x.label}</b> (HESA, ${x.year}): ${x.angle}</li>`).join('')}</ol>`:'<p>No topic suggestions: no news in the snapshot and no pressure signals against the sector.</p>')+`<p class="cap">Rule-based suggestions: each headline is tagged by theme and mapped to a standard offer, then combined with any HESA pressure signals. They are starting points for a conversation about the university.</p>`)+`<h2>Market share</h2>`+btns([['enrol','All students'],['nonuk','Non-UK students'],['income','Income']],k,'kind');
 if(!have.length)h+=`<div class="callout"><b>No data for this measure</b>HESA has no figures for this provider on this measure.</div>`;else{
 const last=have[have.length-1],first=have[0],ref=data.find(d=>d.y==='2019/20'),y1='2024/25',y0='2019/20';
 const sum=(o)=>o&&o[2]!=null&&o[3]!=null?o[2]+o[3]:null;
@@ -80,11 +82,11 @@ h+=`<p class="cap" style="margin-top:16px">${T}</p>`+chart(data,T)+facts([[`Shar
 `<p>${dp==null?'There is no 2019/20 figure to compare with.':dp>.005?'The provider has gained share since 2019/20.':dp<-.005?'The provider has lost share since 2019/20.':"The provider's share is broadly unchanged since 2019/20."}</p><p class="cap">Source: ${a(k==='income'?SF:SS)}. Share is the provider's figure divided by the sector total in the same table and year.</p>`;}
 const s24=p.s['2024/25'],f24=p.f['2024/25'];
 h+=`<h2>Latest figures</h2>`+facts([['Enrolments 2024/25',num(s24?.[0])],['Non-UK students 2024/25',s24&&s24[2]!=null?num(s24[2]+s24[3]):'Not available'],['Total income 2024/25',f24?.[0]==null?'Not available':'£'+(f24[0]/1000).toFixed(1)+'m']])+`<p class="cap">Enrolments: ${a(SS)}. Income: ${a(SF)}.</p>`;
-const ms=metrics(id);
+
 h+=`<h2>Benchmark against the sector</h2>`+items(ms.map((x,i)=>{const d=x.val!=null&&x.sector!=null?x.val-x.sector:null;return{n:i+1,name:x.label,d:`Sector ${f1(x.sector)} (${x.year}). ${d==null?(x.caution||'No HESA figure.'):(d>=0?'+':'')+d.toFixed(1)+' points vs sector.'}`,v:f1(x.val)}}))+`<p class="cap">Sources: ${a(S6)}, ${a(SF)}, ${a(SS)}. Calculated from provider and sector totals for the year shown.</p>`;
-const nw=NEWS[id]||[],flag=ms.filter(x=>status(x,x.val)==='Pressure signal'),tags=[...new Set(nw.map(n=>n.tag))];
+
 h+=`<h2>Recent news</h2>`+(nw.length?items(nw.map((n,i)=>({n:i+1,name:`<a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a>`,d:`${esc(n.src)}, ${fmtD(n.d)}`})))+`<p class="cap">Snapshot taken 2 Dec 2026 from public web search: the most recent relevant articles found for this provider, with date and link. It does not update itself, and it is a sample of the stories.</p>`:`<p>No news snapshot for this provider yet. This page cannot fetch live news, so only the largest providers show headlines. The metric-based topics below still apply.</p>`);
-h+=`<h2>Suggested BD discussion topics</h2>`+((tags.length||flag.length)?`<ol class="l">${tags.map(t=>`<li><b>${TOP[t][0]}</b> (from the news above): ${TOP[t][1]}</li>`).join('')}${flag.map(x=>`<li><b>${x.label}</b> (HESA, ${x.year}): ${x.angle}</li>`).join('')}</ol>`:'<p>No topic suggestions: no news in the snapshot and no pressure signals against the sector.</p>')+`<p class="cap">Rule-based suggestions: each headline is tagged by theme and mapped to a standard offer, then combined with any HESA pressure signals. They are starting points for a conversation about the university.</p>`;
+
 h+=callout('Read these shares with care',"HESA rounds student numbers to the nearest 5. The student record changed in 2022/23 under the Data Futures programme, so earlier years are not strictly comparable. More providers report each year (226 in 2014/15, 304 in 2024/25), which pushes every share down slightly without any real loss. Income is only available from 2015/16. A provider that merged or changed its UKPRN can show a break.");
 return h;}
 function screenView(){const ms=metrics(bd.sel);
@@ -146,6 +148,6 @@ L(7,'reviews.html','Software review analyser','Type in any company or app for a 
 $('#tg1').onclick=()=>tg(1);$('#tg2').onclick=()=>tg(2);function tg(n){for(const k of[1,2]){$('#pn'+k).hidden=k!==n;$('#tg'+k).setAttribute('aria-selected',k===n)}}}
 const R={'/':ovView,'/bd':bdRender,'/interviews':intView,'/proposal':prView};
 function route(){const r=(location.hash.replace('#','')||'/');(R[r]||ovView)();
-$('#nav').innerHTML=[['/','Overview'],['/bd','BD benchmarker'],['/interviews','Interviews'],['/proposal','Proposals']].map(x=>`<a href="#${x[0]}" class="${x[0]===r?'on':''}">${x[1]}</a>`).join('');}
+$('#nav').innerHTML=[['/','Overview','index.html#/'],['/bd','BD benchmarker','index.html#/bd'],['/interviews','Interview coder','index.html#/interviews'],['/proposal','Proposal budget builder','index.html#/proposal'],['u','University Insight','universityinsight/'],['c','Competitor pain points','competitors.html'],['s','Segments and journeys','segments.html'],['r','Review analyser','reviews.html']].map(x=>`<a href="${x[2]}" class="${x[0]===r?'on':''}">${x[1]}</a>`).join('');}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});route();
 })();
