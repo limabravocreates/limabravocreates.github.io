@@ -6,3 +6,5 @@
 .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:6px;margin:10px 0}.stg{background:var(--panel);border-radius:6px;padding:8px;font-size:13px}.stg b{display:block;font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}.stg.hot{background:#f6dcd3}
 select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:4px;background:#fff;min-height:44px}
 .bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}.bar span.l{width:110px;color:var(--ink2);flex:none}.bar .track{flex:1;margin:0}
+
+@media(min-width:700px){nav{flex-wrap:wrap;overflow:visible;gap:0 22px}}
