@@ -136,17 +136,16 @@ $('#res').innerHTML=`<div class="score"><span class="big">${gbp(tot)}</span><spa
 /* ---- Overview + routing ---- */
 function ovView(){const L=(n,h,name,d,tag)=>`<a class="tool" href="${h}"><div class="ic">${n}</div><b>${name}</b><span class="d">${d}</span><span class="tg">${tag}</span></a>`;
 $('#app').innerHTML=`<p>I\'ve developed 7 AI tools and agents to support various aspects of my work and inform client discussions for different purposes. I have shared these tools with colleagues who report significant time and cost savings.</p><div class="seg" role="tablist"><button type="button" role="tab" id="tg1" aria-selected="true" aria-controls="pn1">Strategy and BD tools</button><button type="button" role="tab" id="tg2" aria-selected="false" aria-controls="pn2">Customer insight tools</button></div><div id="pn1" role="tabpanel"><p>Built on public UK higher education data.</p><div class="grid">`+
-L(1,'#/bd','BD benchmarker','Choose a university. See its market share over time, how it ranks against the sector, the latest news, and what to raise with them.','Public data')+
-L(2,'#/proposal','Proposal budget builder','Scope the days by grade, add expenses as a percentage of fees, and see the fee and the team mix.','Editable inputs')+
-L(3,'universityinsight/','University Insight','The fuller version, on its own site. Labelled charts, and the rank of every provider on each measure.','Public data, news refreshed')+
+L(1,'#/proposal','Proposal budget builder','Scope the days by grade, add expenses as a percentage of fees, and see the fee and the team mix.','Editable inputs')+
+L(2,'universityinsight/','University Insight','The university benchmarker, on its own site. Sector view, market share, benchmarks, news and a prospect screener.','Public data, news refreshed')+
 `</div></div><div id="pn2" role="tabpanel" hidden><p>Built around a technology client. The data is labelled, and you can paste in your own.</p><div class="grid">`+
-L(4,'competitors.html','Competitor pain-point synthesiser','Sorts what customers say about competitors into themes and shows where a new offer could win.','Illustrative data')+
-L(5,'segments.html','Segmentation and journey tool','Groups B2B tech buyers into named segments, then shows each one\u2019s journey and pain points.','Illustrative data')+
-L(6,'reviews.html','Software review analyser','Type in any company or app for a rapid search of Hacker News and Lemmy, or open the saved examples, which include Reddit threads. Praise and complaints are grouped by theme, with links to the sources.','Live and sampled data')+
+L(3,'competitors.html','Competitor pain-point synthesiser','Sorts what customers say about competitors into themes and shows where a new offer could win.','Illustrative data')+
+L(4,'segments.html','Segmentation and journey tool','Groups B2B tech buyers into named segments, then shows each one\u2019s journey and pain points.','Illustrative data')+
+L(5,'reviews.html','Software review analyser','Type in any company or app for a rapid search of Hacker News and Lemmy, or open the saved examples, which include Reddit threads. Praise and complaints are grouped by theme, with links to the sources.','Live and sampled data')+
 `</div></div>${callout('How the tools work','Each tool runs on simple, visible rules, so I can explain every number. Each data set is labelled live, sampled or invented for the demo. Nothing you type is saved, except in the live search, which sends the name you type to Hacker News and Lemmy.')}`;
 $('#tg1').onclick=()=>tg(1);$('#tg2').onclick=()=>tg(2);function tg(n){for(const k of[1,2]){$('#pn'+k).hidden=k!==n;$('#tg'+k).setAttribute('aria-selected',k===n)}}}
-const R={'/':ovView,'/bd':bdRender,'/proposal':prView};
+const R={'/':ovView,'/proposal':prView};
 function route(){const r=(location.hash.replace('#','')||'/');(R[r]||ovView)();const ft=document.querySelector('footer');if(ft)ft.hidden=!R[r]||r==='/';
-$('#nav').innerHTML=[['/','Overview','index.html#/'],['/bd','BD benchmarker','index.html#/bd'],['/proposal','Proposal budget builder','index.html#/proposal'],['u','University Insight','universityinsight/'],['c','Competitor pain points','competitors.html'],['s','Segments and journeys','segments.html'],['r','Review analyser','reviews.html']].map(x=>`<a href="${x[2]}" class="${x[0]===r?'on':''}">${x[1]}</a>`).join('');}
+$('#nav').innerHTML=[['/','Overview','index.html#/'],['/proposal','Proposal budget builder','index.html#/proposal'],['u','University Insight','universityinsight/'],['c','Competitor pain points','competitors.html'],['s','Segments and journeys','segments.html'],['r','Review analyser','reviews.html']].map(x=>`<a href="${x[2]}" class="${x[0]===r?'on':''}">${x[1]}</a>`).join('');}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});route();
 })();
