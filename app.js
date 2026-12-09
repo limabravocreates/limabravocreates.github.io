@@ -146,7 +146,7 @@ L(6,'reviews.html','Software review analyser','Type in any company or app for a 
 `</div></div>${callout('How the tools work','Each tool runs on simple, visible rules, so I can explain every number. Each data set is labelled live, sampled or invented for the demo. Nothing you type is saved, except in the live search, which sends the name you type to Hacker News and Lemmy.')}`;
 $('#tg1').onclick=()=>tg(1);$('#tg2').onclick=()=>tg(2);function tg(n){for(const k of[1,2]){$('#pn'+k).hidden=k!==n;$('#tg'+k).setAttribute('aria-selected',k===n)}}}
 const R={'/':ovView,'/bd':bdRender,'/proposal':prView};
-function route(){const r=(location.hash.replace('#','')||'/');(R[r]||ovView)();
+function route(){const r=(location.hash.replace('#','')||'/');(R[r]||ovView)();const ft=document.querySelector('footer');if(ft)ft.hidden=!R[r]||r==='/';
 $('#nav').innerHTML=[['/','Overview','index.html#/'],['/bd','BD benchmarker','index.html#/bd'],['/proposal','Proposal budget builder','index.html#/proposal'],['u','University Insight','universityinsight/'],['c','Competitor pain points','competitors.html'],['s','Segments and journeys','segments.html'],['r','Review analyser','reviews.html']].map(x=>`<a href="${x[2]}" class="${x[0]===r?'on':''}">${x[1]}</a>`).join('');}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});route();
 })();
