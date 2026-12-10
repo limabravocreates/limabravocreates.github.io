@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Competitor pain-point synthesiser</title>
+<meta name="description" content="Turn customer interview or review notes about competitors into a ranked pain-point and opportunity matrix.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extra.css"></head>
+<body><main class="wrap">
+<header><h1>Competitor pain-point synthesiser</h1><p class="muted">Customer referencing, turned into a ranked opportunity matrix</p></header>
+<nav id="nav" aria-label="Tools"></nav>
+<div id="app"></div>
+<footer>Nothing you enter here is saved or sent. Rule-based keyword logic.</footer>
+</main><script src="nav.js"></script><script src="competitors.js"></script></body></html>
