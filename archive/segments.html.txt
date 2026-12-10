@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer segmentation and journey tool</title>
+<meta name="description" content="Cluster B2B technology buyer survey data into named segments and map a journey for each.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="extra.css"></head>
+<body><main class="wrap">
+<header><h1>Segmentation and journey tool</h1><p class="muted">From survey data to named segments and a journey for each</p></header>
+<nav id="nav" aria-label="Tools"></nav>
+<div id="app"></div>
+<footer>Nothing you enter here is saved or sent. Rule-based logic and k-means clustering in the page.</footer>
+</main><script src="nav.js"></script><script src="segments.js"></script></body></html>
