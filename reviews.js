@@ -44,10 +44,10 @@ function pick(text,name){var re=nameRe(name);if(!re.test(text)||/Willing to relo
 function tf(url){var c=new AbortController();var t=setTimeout(function(){c.abort()},9000);return fetch(url,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
 var WIN=2*365*86400;
 function mention(text){var re=nameRe(this);if(!re.test(text)||/Willing to relocate|Remote:|Location:|resume|is hiring|we.re hiring/i.test(text))return null;var ss=text.split(/(?<=[.!?])\s+/).filter(function(x){return x.length>=45&&x.length<=300&&re.test(x)});return ss.length?ss.slice(0,2).join(' '):null}
-function liveSearch(name){var enc=encodeURIComponent;var cut=Math.floor(Date.now()/1000)-WIN,cutD=new Date(cut*1000).toISOString().slice(0,10);
+function liveSearch(name){var enc=encodeURIComponent;var cut=Math.floor(Date.now()/1000)-WIN,cutD=new Date(cut*1000).toISOString().slice(0,10);var qn=/\s/.test(name)?'"'+name+'"':name;
 function jobs(nf){return [
-['Hacker News',tf('https://hn.algolia.com/api/v1/search_by_date?tags=comment&hitsPerPage=100'+nf+'&query='+enc(name))],
-['Hacker News',tf('https://hn.algolia.com/api/v1/search?tags=comment&hitsPerPage=100'+nf+'&query='+enc(name))]].concat(['slow','expensive','love','hate','switched','support','bug','annoying','privacy'].map(function(w){return['Hacker News',tf('https://hn.algolia.com/api/v1/search?tags=comment&hitsPerPage=50'+nf+'&query='+enc(name+' '+w))]})).concat([
+['Hacker News',tf('https://hn.algolia.com/api/v1/search_by_date?tags=comment&hitsPerPage=100'+nf+'&query='+enc(qn))],
+['Hacker News',tf('https://hn.algolia.com/api/v1/search?tags=comment&hitsPerPage=100'+nf+'&query='+enc(qn))]].concat(['slow','expensive','love','hate','switched','support','bug','annoying','privacy'].map(function(w){return['Hacker News',tf('https://hn.algolia.com/api/v1/search?tags=comment&hitsPerPage=50'+nf+'&query='+enc(qn+' '+w))]})).concat([
 ['Lemmy',tf('https://lemmy.world/api/v3/search?type_=Comments&sort=New&limit=40&q='+enc(name))],
 ['Lemmy',tf('https://lemmy.world/api/v3/search?type_=Comments&sort=TopAll&limit=40&q='+enc(name))],
 ['Stack Overflow',tf('https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&pagesize=40&filter=withbody&site=stackoverflow&q='+enc(name))],
