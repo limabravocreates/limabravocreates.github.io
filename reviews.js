@@ -55,7 +55,7 @@ function jobs(nf){return [
 ['Bluesky',tf('https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?limit=50&sort=latest&q='+enc('"'+name+'"'))]])}
 var src={'Hacker News':0,'Lemmy':0,'Stack Overflow':0,'Super User':0,'Bluesky':0},errs=[],items=[],seen={};
 function add(s,u,d,raw){var t=pick(raw,name);if(t){items.push({s:s,u:u,d:d,t:t});src[s]++;return true}
-var m=mention.call(name,raw);if(m)items.push({s:s,u:u,d:d,t:m,plain:true});return !!m}
+var m=mention.call(name,raw);if(m){items.push({s:s,u:u,d:d,t:m,plain:true});src[s]++}return !!m}
 function collect(rs,minD){rs.forEach(function(r){if(r.err){if(errs.indexOf(r.src+': '+r.err)<0)errs.push(r.src+': '+r.err);return}
 if(r.src==='Hacker News')(r.d.hits||[]).forEach(function(h){var d=(h.created_at||'').slice(0,10);if(d>=minD&&!seen[h.objectID]&&add('Hacker News','https://news.ycombinator.com/item?id='+h.objectID,d,strip(h.comment_text)))seen[h.objectID]=1});
 else if(r.src==='Lemmy')(r.d.comments||[]).forEach(function(c){var id=c.comment&&c.comment.id,d=(c.comment&&c.comment.published||'').slice(0,10);if(d>=minD&&!seen['l'+id]&&add('Lemmy',c.comment.ap_id,d,strip(c.comment&&c.comment.content)))seen['l'+id]=1});
