@@ -42,3 +42,15 @@ button,.btn{border-radius:8px}
 .tool span.tg{display:inline-block;margin-top:12px;font-size:12px;padding:2px 9px;border-radius:10px;background:var(--panel);color:var(--ink2)}
 
 .seg{display:flex;gap:10px;margin:22px 0 18px;flex-wrap:wrap}.seg button{flex:1 1 200px;padding:12px 16px;border:1.5px solid #2f7f79;background:#fff;color:#1b2c42;font:600 15px/1.2 inherit;font-family:inherit;border-radius:10px;cursor:pointer}.seg button[aria-selected=true]{background:#2f7f79;color:#fff}.seg button:focus-visible{outline:3px solid #1b2c42;outline-offset:2px}[hidden]{display:none!important}
+
+/* Margin tool, above the existing proposal builder */
+.margin-tool{padding:22px;margin:20px 0 36px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.margin-tool h3{margin:0 0 10px;color:var(--navy);font:24px/1.2 Georgia,serif}
+.margin-tool .row button{min-height:44px}
+.margin-fields,.margin-results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.margin-fields input{display:block;box-sizing:border-box;width:100%;margin:4px 0 0;padding:8px 10px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:inherit}
+.margin-results-grid{margin:18px 0 6px}
+.margin-key{border-radius:8px;background:var(--panel);padding:12px 14px;display:flex;flex-flow:column;gap:4px}
+.margin-key b{color:var(--navy);font:26px/1.1 Georgia,serif;overflow-wrap:anywhere}
+.margin-key span{color:var(--ink2);font-size:13px}
+@media(max-width:400px){.margin-tool{padding:14px}.margin-key{padding:10px}.margin-key b{font-size:22px}}
