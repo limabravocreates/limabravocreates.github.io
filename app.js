@@ -121,22 +121,71 @@ $('#t').oninput=go;$('#c').oninput=go;go();}
 /* ---- Proposal ---- */
 const grades=[['partner','Partner',1800],['manager','Manager',1100],['consultant','Consultant',750],['analyst','Analyst',500]];
 const pr={days:[2,8,18,10],rates:grades.map(g=>g[2]),showRates:false,cont:10,disc:0,exp:10};
-function prView(){$('#app').innerHTML=`<h2>Proposal budget builder</h2><p>Adjust days by grade, contingency, discount and the expenses uplift, and see the fee, team mix and where it sits against a typical project size. A first-draft scoping tool for bids.</p>${callout('Illustrative day rates','The default rates and day split are placeholders picked to show the logic. Use Set day rates below to enter your own.')}<div style="margin:14px 0"><button type="button" id="tr" class="sm" aria-expanded="${pr.showRates}" aria-controls="rates">${pr.showRates?'Hide day rates':'Set day rates'}</button></div><div id="rates" ${pr.showRates?'':'hidden'}><p class="cap">Day rate per grade in pounds, ex VAT. The fee, total and team mix update as you type.</p>${grades.map((g,i)=>`<div style="margin:10px 0"><label for="r${i}" style="margin:0">${g[1]} day rate (£)</label><input type="number" id="r${i}" data-r="${i}" min="0" step="10" value="${pr.rates[i]}" inputmode="numeric" style="width:100%;margin-top:6px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:4px;background:#fff"></div>`).join('')}<button type="button" id="rr" class="sm">Reset to default rates</button></div><h2>Days by grade</h2>${grades.map((g,i)=>`<div style="margin:14px 0"><div class="line"><span>${g[1]} days</span><span id="d${i}"></span></div><input type="range" data-g="${i}" min="0" max="60" step="1" value="${pr.days[i]}" aria-label="${g[1]} days"></div>`).join('')}<div style="margin:14px 0"><div class="line"><span>Contingency</span><span id="oc"></span></div><input type="range" id="rc" min="0" max="30" value="${pr.cont}"></div><div style="margin:14px 0"><div class="line"><span>Discount</span><span id="od"></span></div><input type="range" id="rd" min="0" max="30" value="${pr.disc}"></div><div style="margin:14px 0"><label for="rx" style="margin:0">Expenses uplift, % of fees</label><input type="number" id="rx" min="0" max="100" step="0.5" value="${pr.exp}" inputmode="decimal" style="width:100%;margin-top:6px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:4px;background:#fff"></div><h2>Result</h2><div id="res"></div>`;
+function prView(){$('#app').innerHTML=`<section aria-labelledby="budget-builder"><h2 id="budget-builder">Proposal budget builder</h2><p>Adjust days by grade, contingency, discount and the expenses uplift, and see the fee, team mix and where it sits against a typical project size. A first-draft scoping tool for bids.</p>${callout('Illustrative day rates','The default rates and day split are placeholders picked to show the logic. Use Set day rates below to enter your own.')}<div style="margin:14px 0"><button type="button" id="tr" class="sm" aria-expanded="${pr.showRates}" aria-controls="rates">${pr.showRates?'Hide day rates':'Set day rates'}</button></div><div id="rates" ${pr.showRates?'':'hidden'}><p class="cap">Day rate per grade in pounds, ex VAT. The fee, total and team mix update as you type.</p>${grades.map((g,i)=>`<div style="margin:10px 0"><label for="r${i}" style="margin:0">${g[1]} day rate (£)</label><input type="number" id="r${i}" data-r="${i}" min="0" step="10" value="${pr.rates[i]}" inputmode="numeric" style="width:100%;margin-top:6px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:4px;background:#fff"></div>`).join('')}<button type="button" id="rr" class="sm">Reset to default rates</button></div><h2>Days by grade</h2>${grades.map((g,i)=>`<div style="margin:14px 0"><div class="line"><span>${g[1]} days</span><span id="d${i}"></span></div><input type="range" data-g="${i}" min="0" max="60" step="1" value="${pr.days[i]}" aria-label="${g[1]} days"></div>`).join('')}<div style="margin:14px 0"><div class="line"><span>Contingency</span><span id="oc"></span></div><input type="range" id="rc" min="0" max="30" value="${pr.cont}"></div><div style="margin:14px 0"><div class="line"><span>Discount</span><span id="od"></span></div><input type="range" id="rd" min="0" max="30" value="${pr.disc}"></div><div style="margin:14px 0"><label for="rx" style="margin:0">Expenses uplift, % of fees</label><input type="number" id="rx" min="0" max="100" step="0.5" value="${pr.exp}" inputmode="decimal" style="width:100%;margin-top:6px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:4px;background:#fff"></div><h2>Result</h2><div id="res"></div>${mpMarkup()}</section>`;
 document.querySelectorAll('[data-g]').forEach(r=>r.oninput=()=>{pr.days[+r.dataset.g]=+r.value;prRes()});
 $('#tr').onclick=()=>{pr.showRates=!pr.showRates;$('#rates').hidden=!pr.showRates;$('#tr').textContent=pr.showRates?'Hide day rates':'Set day rates';$('#tr').setAttribute('aria-expanded',pr.showRates)};
 document.querySelectorAll('[data-r]').forEach(r=>r.oninput=()=>{const v=parseFloat(r.value);pr.rates[+r.dataset.r]=isFinite(v)&&v>=0?v:0;prRes()});
 $('#rr').onclick=()=>{pr.rates=grades.map(g=>g[2]);document.querySelectorAll('[data-r]').forEach(r=>r.value=pr.rates[+r.dataset.r]);prRes()};
+mpBind();
 $('#rx').oninput=e=>{const v=parseFloat(e.target.value);pr.exp=isFinite(v)&&v>=0?v:0;prRes()};$('#rc').oninput=e=>{pr.cont=+e.target.value;prRes()};$('#rd').oninput=e=>{pr.disc=+e.target.value;prRes()};prRes();}
 function prRes(){const td=pr.days.reduce((x,y)=>x+y,0),gross=grades.reduce((s,g,i)=>s+pr.days[i]*pr.rates[i],0),fee=gross*(1+pr.cont/100)*(1-pr.disc/100),exp=fee*pr.exp/100,tot=fee+exp;
+mpResult(fee);
 const band=fee<30000?'Below typical £30k to £150k range':fee>150000?'Above typical £30k to £150k range':'Inside typical £30k to £150k range';
 const sen=td?Math.round((pr.days[0]+pr.days[1])/td*100):0;
 grades.forEach((g,i)=>$('#d'+i).textContent=`${pr.days[i]} days at ${gbp(pr.rates[i])}`);$('#oc').textContent=pr.cont+'%';$('#od').textContent=pr.disc+'%';
 $('#res').innerHTML=`<div class="score"><span class="big">${gbp(tot)}</span><span>total including expenses, ex VAT</span></div>`+facts([['Professional fees',gbp(fee)],[`Expenses uplift (${pr.exp}% of fees)`,gbp(exp)],['Total days',td],['Senior share',sen+'% partner and manager time'],['Size check (on fees, before expenses)',band]])+items(grades.map(g=>({name:g[1],d:pr.days[grades.indexOf(g)]+' days',v:gbp(pr.days[grades.indexOf(g)]*pr.rates[grades.indexOf(g)])})))+(sen>40?callout('Senior-heavy team','More than 40% of days are partner or manager time. Check the client will pay for that mix, or shift work down a grade.'):'');}
 
+/* ---- Margin and pricing ---- */
+const baseCostRates=[950,650,450,300];
+const pricing={costs:[...baseCostRates],target:30,manual:false,fee:null,show:false};
+const marginMoney=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:2,minimumFractionDigits:0});
+const mm=n=>marginMoney.format(n);
+const ap=(v,max=Infinity)=>Number.isFinite(v)&&v>=0&&v<=max?v:null;
+function mpMarkup(){return `<section class="margin-tool" aria-labelledby="margin-title">
+<h3 id="margin-title">Margin and pricing</h3>
+<p>Uses the days and professional fee you set in this budget. Check project profit, or try a different fee without changing the proposal total.</p>
+<p class="cap">Example costs are illustrative. Figures exclude VAT and pass-through expenses.</p>
+<div class="margin-fields"><label>Target margin (%)<input id="margin-target" type="number" inputmode="decimal" min="0" max="99" step="any" value="${pricing.target??''}"></label>
+<label id="margin-fee-field" ${pricing.manual?'':'hidden'}>Proposed fee (£)<input id="margin-fee" type="number" inputmode="decimal" min="0" step="any" value="${pricing.fee??''}"></label></div>
+<div class="row"><button type="button" id="margin-override" class="sm" aria-expanded="${pricing.manual}" aria-controls="margin-fee-field">${pricing.manual?'Use budget-builder fee':'Try a different fee'}</button><button type="button" class="sm" id="margin-toggle" aria-expanded="${pricing.show}" aria-controls="margin-costs">${pricing.show?'Hide cost rates':'Set cost rates'}</button></div>
+<div id="margin-costs" ${pricing.show?'':'hidden'}><p class="cap">Include any overheads you want to recover in the cost per day.</p><div class="margin-fields">${grades.map((g,i)=>`<label>${g[1]} cost per day (£)<input type="number" inputmode="decimal" data-margin-cost="${i}" min="0" step="any" value="${pricing.costs[i]??''}"></label>`).join('')}</div><button type="button" class="sm" id="margin-reset">Reset cost rates</button></div>
+<div id="margin-result" aria-live="polite"></div><p class="cap">Margin = (fee − delivery cost) ÷ fee. The target fee rounds up to a whole pound.</p>
+</section>`;}
+function mpBind(){
+const paint=()=>prRes();
+$('#margin-target').oninput=e=>{pricing.target=ap(e.target.valueAsNumber,99);paint();};
+$('#margin-fee').oninput=e=>{pricing.fee=ap(e.target.valueAsNumber);paint();};
+$('#margin-override').onclick=e=>{
+  pricing.manual=!pricing.manual;
+  if(pricing.manual){const budget=$('#margin-result').dataset.budgetFee;pricing.fee=budget?ap(Number(budget)):null;$('#margin-fee').value=pricing.fee??'';}
+  $('#margin-fee-field').hidden=!pricing.manual;
+  e.currentTarget.textContent=pricing.manual?'Use budget-builder fee':'Try a different fee';
+  e.currentTarget.setAttribute('aria-expanded',pricing.manual);paint();
+};
+$('#margin-toggle').onclick=e=>{pricing.show=!pricing.show;$('#margin-costs').hidden=!pricing.show;e.currentTarget.textContent=pricing.show?'Hide cost rates':'Set cost rates';e.currentTarget.setAttribute('aria-expanded',pricing.show);};
+const inputs=document.querySelectorAll('[data-margin-cost]');
+inputs.forEach((input,i)=>{input.oninput=()=>{pricing.costs[i]=ap(input.valueAsNumber);paint();};});
+$('#margin-reset').onclick=()=>{pricing.costs=[...baseCostRates];inputs.forEach((input,i)=>input.value=pricing.costs[i]);paint();};
+}
+function mpResult(budgetFee){
+  const out=$('#margin-result');
+  if(!out)return;
+  out.dataset.budgetFee=Number.isFinite(budgetFee)?budgetFee.toFixed(2):'';
+  const cost=pr.days.reduce((s,d,i)=>s+d*pricing.costs[i],0);
+  const fee=pricing.manual?pricing.fee:budgetFee;
+  if(pricing.target===null||fee===null||!Number.isFinite(fee)||!Number.isFinite(cost)||pricing.costs.includes(null)){
+    out.innerHTML=callout('Check the inputs','Use non-negative amounts and a target from 0% to 99%.');return;
+  }
+  const profit=fee-cost;
+  const pct=fee>0?100*profit/fee:null;
+  const need=Math.ceil(cost/(1-pricing.target/100)-1e-8);
+  out.innerHTML=`<div class="margin-results-grid"><div class="margin-key"><b>${pct===null?'Not available':pct.toFixed(1)+'%'}</b><span>Project margin</span></div><div class="margin-key"><b>${cost>0?mm(need):'No delivery cost'}</b><span>Minimum fee for ${pricing.target}% margin</span></div></div>`+facts([['Delivery cost',mm(cost)],[pricing.manual?'Entered professional fee':'Professional fee from budget',mm(fee)],['Project profit',mm(profit)]])+(fee<cost?callout('Fee below delivery cost','The fee does not cover the estimated cost of doing the work.'):(pct!==null&&pct<pricing.target?callout('Below target margin',`At this estimated cost, increase the fee to at least ${mm(need)} to reach the target.`):''));
+}
+
 /* ---- Overview + routing ---- */
 function ovView(){const L=(n,h,name,d,tag)=>`<a class="tool" href="${h}"><div class="ic">${n}</div><b>${name}</b><span class="d">${d}</span><span class="tg">${tag}</span></a>`;
 $('#app').innerHTML=`<p>I\'ve developed AI tools and agents to support various aspects of my work and inform client discussions for different purposes. I have shared these tools with colleagues who report significant time and cost savings.</p><div class="grid">`+
-L(1,'#/proposal','Proposal budget builder','Scope the days by grade, add expenses as a percentage of fees, and see the fee and the team mix.','Editable inputs')+
+L(1,'#/proposal','Proposal budget builder','Scope the team, fee and expenses, then check delivery margin and target pricing.','Editable inputs')+
 L(2,'reviews.html','Software review analyser','Type in any company or app for a rapid search of public posts on Hacker News, Lemmy, Stack Exchange and Bluesky, or open the saved examples, which include Reddit threads. Praise and complaints are grouped by theme, with links to the sources.','Live and sampled data')+
 `</div><h2>For the Nous HE team</h2><a class="tool" href="universityinsight/" style="margin:0 0 18px;background:#c85a0a;border-color:#c85a0a"><b style="color:#fff">University Insight</b><span class="d" style="color:#fff">A benchmarker for UK higher education providers, built for the HE team to use with clients and prospects. It has a sector view, a university view with market share, benchmarks and news, and a prospect screener.</span><span class="tg" style="background:#fff;color:#c85a0a;font-weight:600">Public data, refreshed automatically</span></a>${callout('How the tools work','Each tool runs on simple, visible rules, so I can explain every number. Each data set is labelled live, sampled or invented for the demo. Nothing you type is saved, except in the live search, which sends the name you type to Hacker News, Lemmy, Stack Exchange and Bluesky.')}`;
 }
