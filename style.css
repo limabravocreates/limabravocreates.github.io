@@ -43,7 +43,20 @@ button,.btn{border-radius:8px}
 
 .seg{display:flex;gap:10px;margin:22px 0 18px;flex-wrap:wrap}.seg button{flex:1 1 200px;padding:12px 16px;border:1.5px solid #2f7f79;background:#fff;color:#1b2c42;font:600 15px/1.2 inherit;font-family:inherit;border-radius:10px;cursor:pointer}.seg button[aria-selected=true]{background:#2f7f79;color:#fff}.seg button:focus-visible{outline:3px solid #1b2c42;outline-offset:2px}[hidden]{display:none!important}
 
-/* Margin tool, above the existing proposal builder */
+/* Proposal summary and scope */
+.proposal-summary{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.proposal-summary h3,#proposal-inputs,.proposal-detail-heading{color:var(--navy);font:24px/1.2 Georgia,serif;margin:0 0 8px}
+.proposal-summary .proposal-fees-title{font-size:18px;margin:16px 0 0}
+.proposal-summary .score{margin:0;gap:4px 12px;color:var(--ink2)}
+.proposal-summary .facts{margin:4px 0 12px}
+.proposal-summary .facts div span:last-child{white-space:nowrap}
+.proposal-summary button{min-height:44px}
+#proposal-inputs{scroll-margin-top:16px}
+.proposal-subtitle{font-size:16px;color:var(--navy);margin:22px 0 12px}
+.proposal-detail-heading{margin-top:28px}
+@media(max-width:400px){.proposal-summary{padding:14px}.proposal-summary .score{display:block}.proposal-summary .score span{display:block}.proposal-summary .big{line-height:1.1;margin-bottom:4px}}
+
+/* Margin and pricing */
 .margin-tool{padding:22px;margin:20px 0 36px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .margin-tool h3{margin:0 0 10px;color:var(--navy);font:24px/1.2 Georgia,serif}
 .margin-tool .row button{min-height:44px}
